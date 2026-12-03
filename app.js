@@ -19,6 +19,8 @@ const inputTanggal = document.getElementById("tanggal");
 const tombolTambah = document.getElementById("btn-tambah");
 const daftarEl = document.getElementById("daftar-transaksi");
 const selectKategori = document.getElementById("kategori");
+const filterBulanEl = document.getElementById("filter-bulan");
+const tombolSemua = document.getElementById("btn-semua");
 
 // ---------- Data ----------
 function muatData() {
@@ -81,12 +83,18 @@ function tambahTransaksi() {
   inputJumlah.value = "";
 }
 
-function renderRingkasan() {
-  const totalPemasukan = transaksi
+function ambilTerfilter() {
+  const bulan = filterBulanEl.value; // contoh: "2026-12", atau "" kalau kosong
+  if (!bulan) return transaksi;
+  return transaksi.filter((t) => t.tanggal.startsWith(bulan));
+}
+
+function renderRingkasan(data) {
+  const totalPemasukan = data
     .filter((t) => t.tipe === "pemasukan")
     .reduce((total, t) => total + t.jumlah, 0);
 
-  const totalPengeluaran = transaksi
+  const totalPengeluaran = data
     .filter((t) => t.tipe === "pengeluaran")
     .reduce((total, t) => total + t.jumlah, 0);
 
@@ -111,8 +119,11 @@ function hapusTransaksi(id) {
 
 // ---------- Tampilkan daftar ----------
 function render() {
+  const data = ambilTerfilter();
+
   daftarEl.innerHTML = "";
-renderRingkasan();   // <-- tambahin baris ini
+  renderRingkasan(data);
+
   if (transaksi.length === 0) {
     const kosong = document.createElement("li");
     kosong.className = "py-3 text-sm text-slate-500";
@@ -122,7 +133,7 @@ renderRingkasan();   // <-- tambahin baris ini
   }
 
   // urutkan: tanggal terbaru di atas
-  const urut = [...transaksi].sort(
+  const urut = [...data].sort(
     (a, b) => b.tanggal.localeCompare(a.tanggal) || b.id - a.id
   );
 
@@ -221,4 +232,12 @@ tombolImport.addEventListener("click", () => fileImport.click());
 fileImport.addEventListener("change", importData);
 selectTipe.addEventListener("change", isiKategori);
 isiKategori();
+
+filterBulanEl.value = new Date().toLocaleDateString("en-CA").slice(0, 7); // "2026-12"
+filterBulanEl.addEventListener("change", render);
+tombolSemua.addEventListener("click", () => {
+  filterBulanEl.value = "";
+  render();
+});
+
 render();
