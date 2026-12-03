@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keuangan Pribadi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <main class="max-w-2xl mx-auto p-4 space-y-6">
+
+    <h1 class="text-2xl font-bold text-center">💰 Keuangan Pribadi</h1>
+
+    <!-- Ringkasan -->
+    <section id="ringkasan" class="grid grid-cols-3 gap-3 text-center">
+      <div class="bg-white rounded-xl shadow p-4">
+        <p class="text-xs text-slate-500">Pemasukan</p>
+        <p id="total-pemasukan" class="font-semibold text-emerald-600">Rp 0</p>
+      </div>
+      <div class="bg-white rounded-xl shadow p-4">
+        <p class="text-xs text-slate-500">Pengeluaran</p>
+        <p id="total-pengeluaran" class="font-semibold text-rose-600">Rp 0</p>
+      </div>
+      <div class="bg-white rounded-xl shadow p-4">
+        <p class="text-xs text-slate-500">Saldo</p>
+        <p id="saldo" class="font-semibold">Rp 0</p>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <section id="form-transaksi" class="bg-white rounded-xl shadow p-4 space-y-3">
+      <h2 class="font-semibold">Tambah Transaksi</h2>
+      <input type="text" id="deskripsi" placeholder="Deskripsi (mis. Gaji)"
+        class="w-full border rounded-lg px-3 py-2">
+      <div class="grid grid-cols-2 gap-3">
+        <input type="number" id="jumlah" placeholder="Jumlah"
+          class="border rounded-lg px-3 py-2">
+        <select id="tipe" class="border rounded-lg px-3 py-2">
+          <option value="pemasukan">Pemasukan</option>
+          <option value="pengeluaran">Pengeluaran</option>
+        </select>
+      </div>
+      <input type="date" id="tanggal" class="w-full border rounded-lg px-3 py-2">
+      <button id="btn-tambah"
+        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg py-2">
+        Tambah
+      </button>
+    </section>
+
+    <!-- Daftar -->
+    <section id="daftar" class="bg-white rounded-xl shadow p-4">
+      <h2 class="font-semibold mb-3">Daftar Transaksi</h2>
+      <ul id="daftar-transaksi" class="divide-y"></ul>
+    </section>
+
+      <!-- Backup -->
+<section id="backup" class="bg-white rounded-xl shadow p-4 space-y-3">
+  <h2 class="font-semibold">Backup Data</h2>
+  <div class="grid grid-cols-2 gap-3">
+    <button id="btn-export"
+      class="border border-indigo-600 text-indigo-600 hover:bg-indigo-50 font-medium rounded-lg py-2">
+      ⬇️ Export
+  </button>
+    <button id="btn-import"
+      class="border border-indigo-600 text-indigo-600 hover:bg-indigo-50 font-medium rounded-lg py-2">
+      ⬆️ Import
+    </button>
+  </div>
+  <input type="file" id="file-import" accept=".json,application/json" class="hidden">
+</section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
