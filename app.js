@@ -6,6 +6,11 @@ const tombolImport = document.getElementById("btn-import");
 const fileImport = document.getElementById("file-import");
 const KUNCI_STORAGE = "keuangan-transaksi";
 
+const KATEGORI = {
+  pemasukan: ["Gaji", "Bonus", "Lainnya"],
+  pengeluaran: ["Makan", "Transport", "Belanja", "Tagihan", "Hiburan", "Lainnya"],
+};
+
 // Ambil elemen-elemen yang dibutuhkan
 const inputDeskripsi = document.getElementById("deskripsi");
 const inputJumlah = document.getElementById("jumlah");
@@ -13,6 +18,7 @@ const selectTipe = document.getElementById("tipe");
 const inputTanggal = document.getElementById("tanggal");
 const tombolTambah = document.getElementById("btn-tambah");
 const daftarEl = document.getElementById("daftar-transaksi");
+const selectKategori = document.getElementById("kategori");
 
 // ---------- Data ----------
 function muatData() {
@@ -35,12 +41,24 @@ function formatRupiah(angka) {
   }).format(angka);
 }
 
+function isiKategori() {
+  selectKategori.innerHTML = "";
+
+  KATEGORI[selectTipe.value].forEach((nama) => {
+    const opt = document.createElement("option");
+    opt.value = nama;
+    opt.textContent = nama;
+    selectKategori.appendChild(opt);
+  });
+}
+
 // ---------- Tambah transaksi ----------
 function tambahTransaksi() {
   const deskripsi = inputDeskripsi.value.trim();
   const jumlah = Number(inputJumlah.value);
   const tipe = selectTipe.value;
   const tanggal = inputTanggal.value;
+  const kategori = selectKategori.value;
 
   if (!deskripsi || jumlah <= 0 || !tanggal) {
     alert("Isi deskripsi, jumlah (lebih dari 0), dan tanggal dulu ya.");
@@ -50,6 +68,7 @@ function tambahTransaksi() {
   transaksi.push({
     id: Date.now(),
     tipe: tipe,
+    kategori: kategori,
     deskripsi: deskripsi,
     jumlah: jumlah,
     tanggal: tanggal,
@@ -117,7 +136,7 @@ renderRingkasan();   // <-- tambahin baris ini
     nama.textContent = t.deskripsi;
     const tgl = document.createElement("p");
     tgl.className = "text-xs text-slate-500";
-    tgl.textContent = t.tanggal;
+    tgl.textContent = t.tanggal + " • " + (t.kategori || "Lainnya");
     kiri.append(nama, tgl);
 
     const adalahPemasukan = t.tipe === "pemasukan";
@@ -162,6 +181,7 @@ function dataValid(t) {
     typeof t.deskripsi === "string" &&
     typeof t.jumlah === "number" &&
     t.jumlah > 0 &&
+    (t.kategori === undefined || typeof t.kategori === "string") &&
     typeof t.tanggal === "string"
   );
 }
@@ -199,4 +219,6 @@ tombolTambah.addEventListener("click", tambahTransaksi);
 tombolExport.addEventListener("click", exportData);
 tombolImport.addEventListener("click", () => fileImport.click());
 fileImport.addEventListener("change", importData);
+selectTipe.addEventListener("change", isiKategori);
+isiKategori();
 render();
