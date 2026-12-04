@@ -31,6 +31,7 @@ const tombolSemua = document.getElementById("btn-semua");
 const grafikEl = document.getElementById("grafik");
 const judulForm = document.getElementById("judul-form");
 const tombolBatal = document.getElementById("btn-batal");
+const tombolTema = document.getElementById("btn-tema");
 
 // ---------- Data ----------
 function muatData() {
@@ -167,7 +168,10 @@ function renderRingkasan(data) {
 
   // saldo merah kalau minus
   saldoEl.className =
-    "font-semibold " + (saldo < 0 ? "text-rose-600" : "text-slate-800");
+    "font-semibold " +
+    (saldo < 0
+      ? "text-rose-600 dark:text-rose-400 dark:text-rose-400"
+      : "text-slate-800 dark:text-slate-100");
 }
 
 function renderGrafik(data) {
@@ -211,7 +215,7 @@ function renderGrafik(data) {
     atas.append(label, angka);
 
     const trek = document.createElement("div");
-    trek.className = "w-full bg-slate-100 rounded-full h-2";
+    trek.className = "w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2";
     const isi = document.createElement("div");
     isi.className = "bg-rose-500 h-2 rounded-full";
     isi.style.width = persen + "%";
@@ -273,7 +277,9 @@ function render() {
     const nominal = document.createElement("p");
     nominal.className =
       "font-semibold " +
-      (adalahPemasukan ? "text-emerald-600" : "text-rose-600");
+      (adalahPemasukan
+        ? "text-emerald-600 dark:text-emerald-400"
+        : "text-rose-600 dark:text-rose-400");
     nominal.textContent =
       (adalahPemasukan ? "+" : "-") + formatRupiah(t.jumlah);
 
@@ -282,7 +288,8 @@ function render() {
 
     const tombolHapus = document.createElement("button");
     tombolHapus.textContent = "🗑️";
-    tombolHapus.className = "text-slate-400 hover:text-rose-600";
+    tombolHapus.className =
+      "text-slate-400 hover:text-rose-600 dark:text-rose-400";
     tombolHapus.setAttribute("aria-label", "Hapus transaksi");
     tombolHapus.addEventListener("click", () => hapusTransaksi(t.id));
 
@@ -353,6 +360,13 @@ async function importData(event) {
   event.target.value = ""; // supaya file yang sama bisa dipilih lagi
 }
 
+// ---------- Tema ----------
+function terapkanTema(gelap) {
+  document.documentElement.classList.toggle("dark", gelap);
+  tombolTema.textContent = gelap ? "☀️" : "🌙";
+  localStorage.setItem("keuangan-tema", gelap ? "gelap" : "terang");
+}
+
 // ---------- Jalankan ----------
 inputTanggal.value = new Date().toLocaleDateString("en-CA"); // tanggal hari ini (YYYY-MM-DD)
 tombolTambah.addEventListener("click", simpanTransaksi);
@@ -369,5 +383,10 @@ tombolSemua.addEventListener("click", () => {
   filterBulanEl.value = "";
   render();
 });
-
+tombolTema.textContent = document.documentElement.classList.contains("dark")
+  ? "☀️"
+  : "🌙";
+tombolTema.addEventListener("click", () => {
+  terapkanTema(!document.documentElement.classList.contains("dark"));
+});
 render();
